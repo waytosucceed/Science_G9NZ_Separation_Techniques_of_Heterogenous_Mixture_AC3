@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* .header {
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            margin-bottom: 30px;
+        } */
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="width:100%; box-shadow:5px 5px 10px rgb(0, 0, 0); padding-bottom:10px;">
+        <img src="Logo.png" width="5%" style="float:left; margin-top:22px;" class="img-responsive">
+        <span><img src="header.png" width="30%" height="auto" class="img-responsive"></span>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <!-- Instructions Section -->
+            <div class="instructions-section" style="margin-bottom: 2%;">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                  <li> Read the question and discuss your answer with the teacher</li>
+<li>After discussion, click on Show Answer and note it down on your notebook</li>
+                </ol>
+            </div>
+            <h1 class="activity-title">Short Answer Questions</h1>
+            <!-- <div class="text-center">
+                <span class="subject-badge">MATTER & ATOMIC STRUCTURE</span>
+            </div> -->
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                How are sol, solution and suspension different from each other?
+                <br><img src="./1.png" width="30%" alt="">
+                
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+                <img src="./2.png" width="50%" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Explain the difference between physical change and chemical change? Explain with suitable examples.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+                <p>
+                    <b>Physical change:</b>
+<br>A physical change is a change in which only the physical properties of matter are altered, but no new substance is formed. This change is usually reversible means the original substance can usually be brought back to its original form.
+<br><b><u><i>Examples:</i></u></b> Melting of ice into water, cutting of trees, bending of an iron rod etc.
+<br>
+<br><b>Chemical change:</b>
+<br>A chemical change is a change in which one or more new substances are formed with different properties from the original substance. This change is usually irreversible and means the original substance can’t be brought back to its original form.
+<br><b><u><i>Examples:</i></u></b> Burning of wood, and rusting of iron etc. 
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q3</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Classify the following as chemical or physical changes:
+                <ol type="a">
+                    <li>Cutting of trees</li>
+<li>Melting of butter in a pen</li>
+<li>Rusting of almirah</li>
+<li>Boiling of water</li>
+<li>Dissolving common salt in water</li>
+<li>Making fruit salad with raw fruits</li>
+<li>Burning of wood</li>
+<li>Decaying of wood</li>
+<li>Sawing of wood</li>
+<li>Growth of plants</li>
+
+                </ol>
+                <p style="font-weight: 700;">
+                    Physical changes: _____________
+<br>Chemical changes: ______________
+
+                </p>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer3', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer3" class="answer-content" style="display: none;">
+                <p>
+                    <b>Physical changes:</b> Cutting of trees, melting of butter in a pen, boiling of water, dissolving common salt in water, making fruit salad with raw fruits, decaying of wood, sawing of wood
+
+<br><br><b>Chemical changes:</b> Rusting of almirah, burning of wood, growth of plants 
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q4</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Name the techniques to separate the mixtures:
+                <ol type="a">
+                    <li>Butter from curd: _______________</li>
+<li>Camphor from salt: _______________</li>
+<li>Ammonium chloride from a mixture containing sodium chloride and ammonium chloride: ______________</li>
+<li>Small pieces of metal in the engine oil of a car: _________________</li>
+<li>Oil from water: ___________</li>
+<li>Tea leaves from tea: ____________</li>
+<li>Cream from milk: _____________</li>
+<li>Water and sand: ______________</li>
+<li>Iron pins from sand: ___________</li>
+
+                </ol>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer4', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer4" class="answer-content" style="display: none;">
+                <ol type="a">
+                    <li>Butter from curd: <b>_centrifugation__</b></li>
+<li>Camphor from salt: <b>__sublimation__</b></li>
+<li>Ammonium chloride from a mixture containing sodium chloride and ammonium chloride: <b>__sublimation__</b></li>
+<li>Small pieces of metal in the engine oil of a car: <b>__filtration / decantation / centrifugation / sedimentation__</b></li>
+<li>Oil from water: <b>_decantation / sedimentation_</b></li>
+<li>Tea leaves from tea: <b>_filtration_</b></li>
+<li>Cream from milk: <b>__centrifugation__</b></li>
+<li>Water and sand: <b>_decantation / sedimentation / filtration_</b></li>
+<li>Iron pins from sand: <b>_magnetic separation__</b></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q5</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                You are provided with a mixture containing sand, iron filings, ammonium chloride and sodium chloride. Describe the procedures you would use to separate these components from the mixture?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer5', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer5" class="answer-content" style="display: none;">
+                <p>
+                    To separate all the components from the given mixture, we have to use the following techniques in sequence:
+                </p>
+                <ol>
+                    <li>Magnetic separation – To remove iron filings using a magnet.</li>
+<li>Sublimation – To separate ammonium chloride, which sublimes on heating, leaving the rest behind.</li>
+<li>Filtration – To remove sand from the mixture of sand and sodium chloride solution (after dissolving salt in water).</li>
+<li>Evaporation – To recover sodium chloride by evaporating the water.</li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q6</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Observe the given diagram showing a beam of light passing through three different liquid mixtures:
+                <br><img src="./3.png" width="30%" alt="">
+                <br>Now answer the following:
+                <ol>
+                    <li>
+                        Identify which test tube represents:
+                        <ol type="a">
+                            <li>Solution: _____________</li>
+<li>Colloidal solution: ___________</li>
+<li>Suspension: ______________</li>
+
+                        </ol>
+                    </li>
+                    <li>
+                        Give reasons for your choices.
+                        <p style="font-weight: 700;">
+                            Test tube A:
+     <br>Test tube B:
+     <br>Test tube C:
+
+                        </p>
+                    </li>
+                </ol>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer6', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer6" class="answer-content" style="display: none;">
+                <p>
+                    1. Identify which test tube represents:
+                </p>
+                <ol>
+                    <li>Solution: ____<b>(A)</b>_________</li>
+<li>Colloidal solution: ___<b>(B)</b>________</li>
+<li>Suspension: ______<b>(C)</b>________</li>
+                </ol>
+                <p>
+                   <b> 2. Test Tube A:</b>
+<br>The light passes straight through without scattering. The path of light is not visible, which means the particles are too small to reflect or scatter light. Therefore, it is a true solution.
+<br>
+<br><b>Test Tube B:</b>
+<br>The light beam is visible due to scattering, but no particles can be seen with the naked eye. This indicates that the particles are present but are very small and evenly dispersed. Hence, it is a colloidal solution.
+<br>
+<br><b>Test Tube C:</b>
+<br>The light beam is visible, and large insoluble particles can also be seen floating or settling. Since the particles are big enough to be seen and scatter light strongly, it is identified as a suspension.
+
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+            <!-- Instructions Section -->
+            
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
